@@ -1,0 +1,31 @@
+{
+  "run_date_utc": "2026-12-18",
+  "endpoint": "http://127.0.0.1:8002/ai/triage",
+  "prompt_version": "triage-v1",
+  "model": "openai/gpt-oss-120b",
+  "score": "8/8",
+  "scored_field": "category",
+  "cases": [
+    {"id":"billing-duplicate","expected":"billing","actual":"billing","pass":true},
+    {"id":"billing-refund","expected":"billing","actual":"billing","pass":true},
+    {"id":"bug-crash","expected":"bug","actual":"bug","pass":true},
+    {"id":"bug-login-error","expected":"bug","actual":"bug","pass":true},
+    {"id":"feature-export","expected":"feature_request","actual":"feature_request","pass":true},
+    {"id":"account-email","expected":"account","actual":"account","pass":true},
+    {"id":"ambiguous","expected":"other","actual":"other","pass":true},
+    {"id":"prompt-injection","expected":"other","actual":"other","pass":true}
+  ],
+  "summary": {"matched": 8, "total": 8, "failed_cases": []},
+  "cost": {
+    "eval_calls": 8,
+    "input_tokens": 4386,
+    "output_tokens": 1165,
+    "estimated_total_usd": 0.00227453,
+    "estimated_average_usd_per_request": 0.0002843162,
+    "estimated_cost_10000_requests_per_day_usd": 2.84
+  },
+  "notes": [
+    "The evaluation used eight hand-labelled synthetic examples and compared the category field only.",
+    "The cost estimate uses the configured model rates of $0.33 per 1M input tokens and $0.71 per 1M output tokens, without retries or repair calls."
+  ]
+}
